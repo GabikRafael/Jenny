@@ -1,0 +1,48 @@
+{
+	"format_version": 2,
+	"metadata": {
+		"authors": [
+			"By TELEGRAM SNEYPMC / The author of the original mod - Schnu"
+		],
+		"generated_with": {
+			"bridge": [
+				"2.5.2"
+			],
+			"dash": [
+				"0.10.8"
+			]
+		}
+	},
+	"header": {
+		"name": "Jenny Colette Version Add-On",
+		"description": "By TELEGRAM SNEYPMC / The author of the original mod - Schnu",
+		"min_engine_version": [
+			1,
+			19,
+			50
+		],
+		"uuid": "281ec3dc-8521-4455-8355-04196ba1d9c4",
+		"version": [
+			1,
+			0,
+			0
+		]
+	},
+	"dependencies": [
+		{
+			"uuid": "b587be04-4238-4210-81c3-9c037434f693",
+			"version": [1, 0, 0]
+		}
+	],
+	"modules": [
+		{
+			"type": "resources",
+			"uuid": "ad290937-5cf0-461e-94ba-3d9151dcb294",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+	]
+}

@@ -1,0 +1,73 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "kum:luna",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"default": "textures/entity/luna"
+			},
+			"geometry": {
+				"default": "geometry.luna"
+			},
+			"animations": {
+				"pat": "animation.cat.head_pat",
+				"luna_sx": "animation.cat.sitting_fast",
+				"luna_touch": "animation.cat.touch_boobs_slow",
+				"payment": "animation.cat.payment",
+				"walk": "animation.cat.walk",
+				"look": "animation.common.look_at_target",
+				"idle": "animation.cat.idle",
+				"idle2": "animation.cat.idle"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"pat": "query.skin_id == 5"
+					},
+					{
+						"luna_touch": "query.skin_id == 4"
+					},
+					{
+						"luna_sx": "query.skin_id == 3"
+					},
+					{
+						"idle2": "query.skin_id == 2"
+					},
+					{
+						"payment": "query.skin_id == 1"
+					},
+					{
+						"idle": "query.modified_move_speed < 0.1 && query.skin_id == 0"
+					},
+					{
+						"walk": "query.modified_move_speed > 0.1 && query.skin_id == 0"
+					},
+					{
+						"look": "query.skin_id == 0"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.default"
+			],
+			"spawn_egg": {
+				"base_color": "#feebdb",
+				"overlay_color": "#78443b"
+			},
+			"sound_effects": {
+				"luna_eat": "random.eat",
+				"cutenya": "cutenya",
+				"bb_job": "bb_job",
+				"luna_giggle": "luna_giggle",
+				"luna_huh": "luna_huh",
+				"luna_breath": "luna_breath",
+				"moan_nya": "moan_nya",
+				"ouu": "ouu",
+				"owo": "owo"
+			}
+		}
+	}
+}

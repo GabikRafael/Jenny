@@ -1,0 +1,324 @@
+{
+  "format_version": "1.17.0",
+  "minecraft:entity": {
+    "description": {
+      "animations": {
+        "jennytp": "controller.animation.jennytp",
+        "jennytp2": "controller.animation.jennytp2",
+        "bed": "controller.animation.search_bed"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "jennytp": "query.skin_id == 1 || query.skin_id == 3"
+          },
+          {
+            "jennytp2": "query.skin_id == 2"
+          },
+          {
+            "bed": "query.skin_id == 4"
+          }
+        ]
+      },
+      "identifier": "kum:jenny",
+      "is_experimental": false,
+      "is_summonable": true,
+      "is_spawnable": true
+    },
+    "component_groups": {
+      "kum:search": {
+        "minecraft:skin_id": {
+          "value": 4
+        },
+        "minecraft:behavior.move_to_block": {
+          "start_chance": 1,
+          "search_range": 32,
+          "goal_radius": 6,
+          "stay_duration": 100,
+          "target_blocks": [
+            "kum:cushion"
+          ]
+        }
+      },
+      "kum:bb_job": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "on_damage": {
+                "filters": {
+                  "test": "has_damage",
+                  "subject": "self",
+                  "value": "entity_attack"
+                }
+              },
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 56.12,
+          "looping": true,
+          "time_down_event": {
+            "event": "kum:finish_all",
+            "target": "self"
+          }
+        },
+        "minecraft:skin_id": {
+          "value": 3
+        }
+      },
+      "kum:sx": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "on_damage": {
+                "filters": {
+                  "test": "has_damage",
+                  "subject": "self",
+                  "value": "entity_attack"
+                }
+              },
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 46.8,
+          "looping": true,
+          "time_down_event": {
+            "event": "kum:finish_all",
+            "target": "self"
+          }
+        },
+        "minecraft:skin_id": {
+          "value": 2
+        }
+      },
+      "kum:sck": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "on_damage": {
+                "filters": {
+                  "test": "has_damage",
+                  "subject": "self",
+                  "value": "entity_attack"
+                }
+              },
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 97.24,
+          "looping": true,
+          "time_down_event": {
+            "event": "kum:finish_all",
+            "target": "self"
+          }
+        },
+        "minecraft:skin_id": {
+          "value": 1
+        }
+      },
+      "kum:normal": {
+        "minecraft:leashable": {
+          "soft_distance": 4,
+          "hard_distance": 6,
+          "max_distance": 10
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "on_damage": {
+                "filters": [
+                  {
+                    "test": "has_damage",
+                    "subject": "self",
+                    "value": "entity_attack"
+                  },
+                  {
+                    "test": "is_owner",
+                    "subject": "other",
+                    "value": true
+                  }
+                ]
+              },
+              "deals_damage": true
+            },
+            {
+              "on_damage": {
+                "filters": [
+                  {
+                    "test": "has_damage",
+                    "subject": "self",
+                    "value": "entity_attack"
+                  },
+                  {
+                    "test": "is_owner",
+                    "subject": "other",
+                    "value": false
+                  }
+                ]
+              },
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "event": "kum:form_owner",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.look_at_entity": {},
+        "minecraft:skin_id": {
+          "value": 0
+        }
+      },
+      "kum:follow": {
+        "minecraft:behavior.follow_owner": {}
+      },
+      "kum:tamed": {
+        "minecraft:is_tamed": {}
+      },
+      "kum:tameable": {
+        "minecraft:tameable": {
+          "probability": 0.5,
+          "tame_items": ["emerald", "gold_ingot", "diamond", "netherite_ingot"],
+          "tame_event": {
+            "event": "kum:tamed"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:nameable": {},
+      "minecraft:can_climb": {},
+      "minecraft:jump.static": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:collision_box": {
+        "width": 0.8,
+        "height": 1.8
+      },
+      "minecraft:health": {
+        "value": 20
+      },
+      "minecraft:physics": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {},
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {}
+    },
+    "events": {
+      "kum:search": {
+        "add": {
+          "component_groups": ["kum:search"]
+        },
+        "remove": {
+          "component_groups": ["kum:normal"]
+        }
+      },
+      "kum:finish_all": {
+        "queue_command": {
+          "command": [
+            "tag @s remove sx",
+            "playanimation @p animation.humanoid.base_pose"
+          ]
+        },
+        "add": {
+          "component_groups": ["kum:normal"]
+        },
+        "remove": {
+          "component_groups": ["kum:sck", "kum:sx", "kum:bb_job"]
+        }
+      },
+      "kum:sck": {
+        "add": {
+          "component_groups": ["kum:sck"]
+        },
+        "remove": {
+          "component_groups": ["kum:normal"]
+        }
+      },
+      "kum:sx": {
+        "queue_command": {
+          "command": [
+            "tag @s add sx",
+            "playanimation @p animation.player.s3x animation.player.s3x"
+          ]
+        },
+        "add": {
+          "component_groups": ["kum:sx"]
+        },
+        "remove": {
+          "component_groups": ["kum:normal", "kum:search"]
+        }
+      },
+      "kum:bb_job": {
+        "add": {
+          "component_groups": ["kum:bb_job"]
+        },
+        "remove": {
+          "component_groups": ["kum:normal"]
+        }
+      },
+      "kum:no_follow": {
+        "remove": {
+          "component_groups": ["kum:follow"]
+        }
+      },
+      "kum:follow": {
+        "add": {
+          "component_groups": ["kum:follow"]
+        }
+      },
+      "kum:form_owner": {
+        "queue_command": {
+          "command": [
+            "gamerule sendcommandfeedback false",
+            "tag @p[r=2] add jenny_owner"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": ["kum:tameable"]
+        }
+      },
+      "kum:tamed": {
+        "add": {
+          "component_groups": ["kum:tamed", "kum:normal"]
+        },
+        "remove": {
+          "component_groups": ["kum:tameable"]
+        }
+      }
+    }
+  }
+}

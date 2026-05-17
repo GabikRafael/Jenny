@@ -1,0 +1,67 @@
+{
+	"format_version": 2,
+	"metadata": {
+		"authors": [
+			"TELEGRAM SNEYPMC / O The author of the original mod - Schnu"
+		],
+		"generated_with": {
+			"bridge": [
+				"2.5.2"
+			],
+			"dash": [
+				"0.10.8"
+			]
+		}
+	},
+	"header": {
+		"name": "Jenny Colette Version",
+		"description": "By TELEGRAM SNEYPMC / The author of the original mod - Schnu",
+		"min_engine_version": [
+			1,
+			17,
+			0
+		],
+		"uuid": "1a20e6c4-d55f-44d1-b5f3-30dd6b8ad3c0",
+		"version": [
+			1,
+			0,
+			0
+		]
+	},
+	"modules": [
+		{
+			"type": "data",
+			"uuid": "e9a91df7-cb8c-4b4b-9207-7aa578ec0a0e",
+			"version": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"type": "script",
+			"language": "javascript",
+			"uuid": "c0953862-0f94-458b-9e9f-7a870629e3fe",
+			"entry": "scripts/main.js",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "aac077fd-6277-4bc1-8ebe-88aad799c77a",
+			"version": [1, 0, 0]
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "1.17.0"
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "1.0.0"
+		}
+	]
+}

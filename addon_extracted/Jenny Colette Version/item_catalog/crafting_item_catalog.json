@@ -1,0 +1,25 @@
+{
+    "format_version": "1.21.60",
+    "minecraft:crafting_items_catalog": {
+       "categories": [
+          {
+       "category_name": "nature",
+       "groups": [
+                {
+                   "group_identifier": {
+                      "icon": "minecraft:chicken_spawn_egg",
+                      "name": "minecraft:itemGroup.name.mobEgg"
+                   },
+                   "items": [
+       "kum:bia_spawn_egg",
+       "kum:ellie_spawn_egg",
+       "kum:jenny_spawn_egg",
+       "kum:luna_spawn_egg",
+       "kum:slime_girl_spawn_egg",
+     ]
+          }
+       ]
+    }
+]
+    }
+}

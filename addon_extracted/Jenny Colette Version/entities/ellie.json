@@ -1,0 +1,243 @@
+{
+  "format_version": "1.17.0",
+  "minecraft:entity": {
+    "description": {
+      "animations": {
+        "tpellie2": "controller.animation.tpellie2",
+        "tpellie": "controller.animation.tpellie",
+        "tpellie3": "controller.animation.tpellie3"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "tpellie3": "query.skin_id == 3 && query.is_illager_captain"
+          },
+          {
+            "tpellie2": "query.skin_id == 4 && query.is_illager_captain"
+          },
+          {
+            "tpellie": "query.skin_id == 1 || query.skin_id == 2"
+          }
+        ]
+      },
+      "identifier": "kum:ellie",
+      "is_experimental": false,
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "kum:missionary": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 51.9167,
+          "looping": true,
+          "time_down_event": {
+            "event": "kum:normal",
+            "target": "self"
+          }
+        },
+        "minecraft:skin_id": {
+          "value": 3
+        },
+        "minecraft:is_illager_captain": {}
+      },
+      "kum:cowgirl": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:skin_id": {
+          "value": 4
+        },
+        "minecraft:timer": {
+          "time": 70.48,
+          "looping": true,
+          "time_down_event": {
+            "event": "kum:normal",
+            "target": "self"
+          }
+        },
+        "minecraft:is_illager_captain": {}
+      },
+      "kum:waiting_option": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:skin_id": {
+          "value": 2
+        },
+        "minecraft:is_saddled": {}
+      },
+      "kum:hug_animation": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "deals_damage": false
+            }
+          ]
+        },
+        "minecraft:skin_id": {
+          "value": 1
+        },
+        "minecraft:timer": {
+          "time": 6.9,
+          "looping": false,
+          "time_down_event": {
+            "event": "kum:waiting_option",
+            "target": "self"
+          }
+        }
+      },
+      "kum:spawn": {
+        "minecraft:leashable": {
+          "soft_distance": 4,
+          "hard_distance": 6,
+          "max_distance": 10
+        },
+        "minecraft:behavior.look_at_entity": {},
+        "minecraft:behavior.random_look_around": {},
+        "minecraft:behavior.random_stroll": {},
+        "minecraft:skin_id": {
+          "value": 0
+        },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "transform_to_item": "minecraft:glass_bottle",
+              "swing": true,
+              "on_interact": {
+                "filters": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "value": "kum:horny_potion"
+                  }
+                ],
+                "event": "kum:hug_animation"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:nameable": {},
+      "minecraft:can_climb": {},
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:health": {
+        "value": 20
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {}
+    },
+    "events": {
+      "kum:missionary": {
+        "add": {
+          "component_groups": [
+            "kum:missionary"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "kum:waiting_option"
+          ]
+        }
+      },
+      "kum:cowgirl": {
+        "add": {
+          "component_groups": [
+            "kum:cowgirl"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "kum:waiting_option"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "kum:spawn"
+          ]
+        }
+      },
+      "kum:normal": {
+        "queue_command": {
+          "command": [
+            "tp @p ~ ~1 ~",
+            "playanimation @p animation.humanoid.base_pose"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "kum:spawn"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "kum:waiting_option",
+            "kum:cowgirl",
+            "kum:missionary"
+          ]
+        }
+      },
+      "kum:hug_animation": {
+        "queue_command": {
+          "command": [
+            "tag @p[r=2] add dialogue_ellie"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "kum:hug_animation"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "kum:spawn"
+          ]
+        }
+      },
+      "kum:waiting_option": {
+        "queue_command": {
+          "command": [
+            "tag @p add ellie_form"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "kum:waiting_option"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "kum:hug_animation"
+          ]
+        }
+      }
+    }
+  }
+}

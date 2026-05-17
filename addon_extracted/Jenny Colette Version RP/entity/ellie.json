@@ -1,0 +1,66 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "kum:ellie",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"default": "textures/entity/ellie"
+			},
+			"geometry": {
+				"ellie_nude": "geometry.ellie_nude",
+				"default": "geometry.ellie"
+			},
+			"animations": {
+				"missionary": "animation.ellie.missionary_fast",
+				"cowgirl": "animation.ellie.cowgirlslow2",
+				"hug_idle": "animation.ellie.hugidle",
+				"hug": "animation.ellie.hug",
+				"walk": "animation.ellie.walk",
+				"look": "animation.common.look_at_target",
+				"idle": "animation.ellie.idle"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"missionary": "query.skin_id == 3 && query.is_illager_captain"
+					},
+					{
+						"cowgirl": "query.skin_id == 4 && query.is_illager_captain"
+					},
+					{
+						"idle": "query.modified_move_speed < 0.1 && query.skin_id == 0"
+					},
+					{
+						"walk": "query.modified_move_speed > 0.1 && query.skin_id == 0"
+					},
+					{
+						"look": "query.skin_id == 0"
+					},
+					{
+						"hug": "query.skin_id == 1"
+					},
+					{
+						"hug_idle": "query.skin_id == 2"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.ellie",
+				"controller.render.ellie_nude"
+			],
+			"spawn_egg": {
+				"base_color": "#2a2036",
+				"overlay_color": "#c11a1a"
+			},
+			"sound_effects": {
+				"ellie_giggle": "ellie_giggle",
+				"cowgirl_finish": "cowgirl_finish",
+				"all_actions": "all_actions",
+				"bb_job": "bb_job"
+			}
+		}
+	}
+}

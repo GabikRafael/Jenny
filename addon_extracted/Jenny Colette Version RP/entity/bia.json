@@ -1,0 +1,68 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "kum:bia",
+			"materials": {
+				"default": "skeleton"
+			},
+			"textures": {
+				"default": "textures/entity/bia"
+			},
+			"geometry": {
+				"ellie_nude": "geometry.bia_nude",
+				"default": "geometry.bia"
+			},
+			"animations": {
+				"an4l": "animation.bia.anal_fast",
+				"wait_option": "animation.bia.talk_idle",
+				"talk_animation": "animation.bia.talk_horny",
+				"pat": "animation.bia.headpat",
+				"walk": "animation.bia.walk",
+				"look": "animation.common.look_at_target",
+				"idle": "animation.bia.idle"
+			},
+			"scripts": {
+				"animate": [
+					{
+						"an4l": "query.skin_id == 2 && query.is_illager_captain"
+					},
+					{
+						"wait_option": "query.skin_id == 4"
+					},
+					{
+						"talk_animation": "query.skin_id == 3"
+					},
+					{
+						"pat": "query.skin_id == 1"
+					},
+					{
+						"idle": "query.modified_move_speed < 0.1 && query.skin_id == 0"
+					},
+					{
+						"walk": "query.modified_move_speed > 0.1 && query.skin_id == 0"
+					},
+					{
+						"look": "query.skin_id == 0"
+					}
+				]
+			},
+			"render_controllers": [
+				"controller.render.ellie",
+				"controller.render.ellie_nude"
+			],
+			"spawn_egg": {
+				"base_color": "#724530",
+				"overlay_color": "#6eb24b"
+			},
+			"sound_effects": {
+				"bia_huh": "bia_huh", //selected option
+				"after_action": "after_action", //sx finish
+				"bia_giggle": "bia_giggle", //start
+				"bia_hey": "bia_hey", //start
+				"all_actions_bia": "all_actions_bia", //sx
+				"bb_job": "bb_job" //sx
+			}
+		}
+	}
+}

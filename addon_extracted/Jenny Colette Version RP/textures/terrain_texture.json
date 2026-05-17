@@ -1,0 +1,11 @@
+{
+	"num_mip_levels": 4,
+	"padding": 8,
+	"resource_pack_name": "Sex Mod - Jenny Mod V.2 (Remake and Update)",
+	"texture_name": "atlas.terrain",
+	"texture_data": {
+		"cushion": {
+			"textures": "textures/blocks/cushion"
+		}
+	}
+}

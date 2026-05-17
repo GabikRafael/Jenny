@@ -1,0 +1,16 @@
+item.spawn_egg.entity.kum:jenny.name=Vajíčko Colette
+entity.kum:jenny.name=Colette
+tile.kum:cushion.name=Polštář
+item.spawn_egg.entity.kum:slime_girl.name=Vajíčko slizové dívky
+entity.kum:slime_girl.name=Slizová dívka
+item.kum:horny_potion=Roztoužený lektvar
+item.kum:essence_colette=Esence Colette
+item.kum:essence_ellie=Esence Ellie
+item.kum:essence_luna=Esence Luna
+item.kum:essence_slime=Esence Slime
+item.spawn_egg.entity.kum:ellie.name=Vajíčko Ellie
+entity.kum:ellie.name=Ellie
+item.spawn_egg.entity.kum:bia.name=Vajíčko Bia
+entity.kum:bia.name=Bia
+item.spawn_egg.entity.kum:luna.name=Vajíčko Luna
+entity.kum:luna.name=Luna

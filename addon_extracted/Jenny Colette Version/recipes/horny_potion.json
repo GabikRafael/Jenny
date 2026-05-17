@@ -1,0 +1,29 @@
+{
+    "format_version": "1.17.0",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "kum:horny_potion"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "F S",
+            " B "
+        ],
+        "key": {
+            "F": {
+                "item": "pufferfish"
+            },
+            "S": {
+                "item": "sugar"
+            },
+            "B": {
+                "item": "potion"
+            }
+        },
+        "result": {
+            "item": "kum:horny_potion"
+        }
+    }
+}
