@@ -1,9 +1,0 @@
-{
-	"resource_pack_name": "Sex Mod - Jenny Mod V.2 (Remake and Update)",
-	"texture_name": "atlas.items",
-	"texture_data": {
-		"horny_potion": {
-			"textures": "textures/items/horny_potion"
-		}
-	}
-}
